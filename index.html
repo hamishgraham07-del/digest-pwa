@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0a0a0a">
+<title>Morning Digest â Sun 29 Mar 2026</title>
+<link rel="manifest" href="manifest.json">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0a0a;--card:#141414;--card2:#1a1a1a;--accent:#6c5ce7;--accent2:#a29bfe;--green:#00b894;--red:#e17055;--gold:#fdcb6e;--text:#e0e0e0;--muted:#888;--border:#222}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;padding-bottom:60px}
+.container{max-width:480px;margin:0 auto;padding:0 16px}
+
+/* Header */
+.header{padding:20px 0 12px;text-align:center;border-bottom:1px solid var(--border)}
+.header .date{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:2px}
+.header h1{font-size:22px;font-weight:700;margin:4px 0;background:linear-gradient(135deg,var(--accent),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header .time{font-size:12px;color:var(--muted)}
+
+/* Weather strip */
+.weather-strip{display:flex;align-items:center;justify-content:center;gap:16px;padding:12px;background:var(--card);border-radius:12px;margin:12px 0}
+.weather-strip .temp{font-size:28px;font-weight:700}
+.weather-strip .details{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* Section */
+.section{margin:20px 0}
+.section-title{font-size:11px;text-transform:uppercase;letter-spacing:2.5px;color:var(--accent2);margin-bottom:10px;padding-left:4px;font-weight:600}
+.card{background:var(--card);border-radius:12px;padding:16px;margin-bottom:10px}
+.card h3{font-size:15px;font-weight:600;margin-bottom:8px;color:#fff}
+.card p{font-size:13px;line-height:1.65;color:var(--text);margin-bottom:8px}
+.card .why{font-size:12px;color:var(--accent2);font-style:italic;padding-left:8px;border-left:2px solid var(--accent)}
+
+/* Big Picture */
+.big-picture{background:linear-gradient(135deg,#1a1040,#0d1b2a);border-radius:14px;padding:18px;margin:16px 0}
+.big-picture h2{font-size:16px;margin-bottom:10px;color:var(--accent2)}
+.big-picture p{font-size:13px;line-height:1.7;margin-bottom:10px}
+
+/* Asset table */
+.asset-table{width:100%;border-collapse:collapse;font-size:11px}
+.asset-table th{text-align:left;padding:6px 4px;color:var(--muted);font-weight:500;border-bottom:1px solid var(--border);font-size:10px;text-transform:uppercase}
+.asset-table td{padding:6px 4px;border-bottom:1px solid #111}
+.asset-table .name{font-weight:600;color:#fff;font-size:12px}
+.asset-table .price{font-family:'SF Mono',monospace;font-size:11px}
+.asset-table .up{color:var(--green)}
+.asset-table .down{color:var(--red)}
+.asset-table .neutral{color:var(--muted)}
+.asset-table .signal{font-size:10px;padding:2px 6px;border-radius:4px;font-weight:600}
+.signal-bullish{background:#00b89422;color:var(--green)}
+.signal-pullback{background:#e1705522;color:var(--red)}
+.signal-neutral{background:#88888822;color:var(--muted)}
+.signal-surging{background:#fdcb6e22;color:var(--gold)}
+
+/* Sports */
+.match-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #111;font-size:13px}
+.match-row:last-child{border:none}
+.match-teams{flex:1}
+.match-score{font-weight:700;font-family:'SF Mono',monospace;min-width:60px;text-align:right}
+.match-score.fixture{color:var(--accent2);font-weight:400;font-size:11px}
+.ladder{width:100%;border-collapse:collapse;font-size:10px;margin-top:10px}
+.ladder th{text-align:left;padding:4px 3px;color:var(--muted);border-bottom:1px solid var(--border);font-size:9px;text-transform:uppercase}
+.ladder td{padding:3px;border-bottom:1px solid #0d0d0d;font-size:10px}
+.ladder .pos{font-weight:700;color:var(--accent2);width:20px}
+.ladder .team-name{font-weight:500;white-space:nowrap}
+.top-line{border-top:2px solid var(--accent)!important}
+
+/* Events */
+.event{padding:10px 0;border-bottom:1px solid #111}
+.event:last-child{border:none}
+.event h4{font-size:13px;font-weight:600;color:#fff}
+.event .detail{font-size:12px;color:var(--muted);margin:2px 0}
+.event .pub{font-size:11px;color:var(--gold);margin-top:4px}
+
+/* Pitch */
+.pitch-card{background:linear-gradient(135deg,#1a2040,#102030);border:1px solid #2a3050;border-radius:14px;padding:18px;margin:10px 0}
+.pitch-card h3{color:var(--gold);font-size:14px;margin-bottom:8px}
+.pitch-card .label{font-size:10px;text-transform:uppercase;color:var(--muted);letter-spacing:1px;margin-top:8px}
+.pitch-card .value{font-size:13px;color:var(--text);margin-bottom:4px}
+
+/* Strategy */
+.strategy{background:linear-gradient(135deg,#0d2818,#0a1a1a);border-radius:14px;padding:18px;margin:16px 0;border:1px solid #1a3a2a}
+.strategy h2{font-size:16px;margin-bottom:10px;color:var(--green)}
+.strategy p{font-size:13px;line-height:1.7;margin-bottom:10px}
+
+/* Footer */
+.footer{text-align:center;padding:20px;font-size:10px;color:var(--muted)}
+.footer a{color:var(--accent2);text-decoration:none}
+
+/* Nav dots */
+.nav-dots{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:8px}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--muted);opacity:0.4;cursor:pointer;transition:all 0.2s}
+.nav-dot:hover,.nav-dot.active{opacity:1;background:var(--accent2);transform:scale(1.4)}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<!-- HEADER -->
+<div class="header">
+  <div class="date">Sunday</div>
+  <h1>29 March 2026</h1>
+  <div class="time">Generated 5:12 AM AEDT</div>
+</div>
+
+<!-- WEATHER -->
+<div class="weather-strip">
+  <div class="temp">âï¸ 26Â°</div>
+  <div class="details">
+    <div>Min 18Â° Â· Max 26Â°</div>
+    <div>Low rain chance Â· UV 5 (moderate)</div>
+    <div>Perfect autumn Sunday in Sydney</div>
+  </div>
+</div>
+
+<!-- BIG PICTURE -->
+<div class="big-picture" id="big-picture">
+  <h2>ð Big Picture</h2>
+  <p>It's a tale of two forces this Sunday morning, Hamish. On one side, the Iran crisis is intensifying â Trump just extended his Strait of Hormuz ultimatum by ten days, Lebanon expelled Iran's ambassador, and oil is surging past $112 a barrel as a result. That's dragging up everything energy-related on your watchlist (Santos jumped 1.3%) while simultaneously spooking equity markets â Wall Street had its worst day in weeks with the S&P down 1.7% and NASDAQ down 2.15%.</p>
+  <p>On the other side, gold just smashed past $4,495/oz â up 2.6% on Friday alone â as investors pile into safe havens. The VIX fear index spiked 13% to 31, which tells you institutional money is genuinely worried about escalation. Meanwhile, back home the RBA's March rate hike to 4.10% is starting to bite â mortgage stress data shows 1.32 million Aussie households are now at risk. Your NDQ ETF felt the pain, dropping 0.9%.</p>
+  <p>The connecting thread? Geopolitical uncertainty is repricing everything. Energy up, tech down, gold rocketing, and central banks worldwide tightening into what could be an inflationary oil shock. For your watchlist, this is exactly the environment where WDS and STO outperform while growth-heavy NDQ gets hammered. Keep your powder dry on tech â there may be better entry points ahead.</p>
+</div>
+
+<!-- MARKETS -->
+<div class="section" id="markets">
+  <div class="section-title">ð Markets & Watchlist</div>
+  <div class="card" style="overflow-x:auto">
+    <table class="asset-table">
+      <thead><tr><th>Asset</th><th>Price</th><th>Chg</th><th>Signal</th></tr></thead>
+      <tbody>
+        <tr><td class="name">S&P 500 â</td><td class="price">6,368.85</td><td class="down">-1.67%</td><td><span class="signal signal-pullback">PULLBACK</span></td></tr>
+        <tr><td class="name">NASDAQ â</td><td class="price">20,948.36</td><td class="down">-2.15%</td><td><span class="signal signal-pullback">PULLBACK</span></td></tr>
+        <tr><td class="name">Dow Jones â</td><td class="price">45,166.64</td><td class="down">-1.73%</td><td><span class="signal signal-pullback">PULLBACK</span></td></tr>
+        <tr><td class="name">FTSE 100 ~</td><td class="price">9,961</td><td class="down">-0.12%</td><td><span class="signal signal-neutral">NEUTRAL</span></td></tr>
+        <tr><td class="name">Nikkei 225 â</td><td class="price">53,373.07</td><td>class="down">-0.43%</td><td><span class="signal signal-pullback">PULLBACK</span></td></tr>
+        <tr><td class="name">ASX 200 â</td><td class="price">8,516.30</td><td class="down">-0.11%</td><td><span class="signal signal-neutral">NEUTRAL</span></td></tr>
+        <tr><td class="name">Gold USD/oz â</td><td class="price">$4,495.05</td><td class="up">+2.63%</td><td><span class="signal signal-bullish">BULLISH</span></td></tr>
+        <tr><td class="name">Gold AUD/oz â</td><td class="price">$6,530</td><td class="up">+2.63%</td><td><span class="signal signal-bullish">BULLISH</span></td></tr>
+        <tr><td class="name">Brent Crude â</td><td class="price">$112.57</td><td class="up">+4.22%</td><td><span class="signal signal-surging">SURGING</span></td></tr>
+        <tr><td class="name">Iron Ore ~</td><td class="price">~$101/T</td><td class="down">-0.6%</td><td><span class="signal signal-neutral">NEUTRAL</span></td></tr>
+        <tr><td class="name">Copper â</td><td class="price">$5.47/lb</td><td class="up">+0.33%</td><td><span class="signal signal-bullish">BULLISH</span></td></tr>
+        <tr><td class="name">AUD/USD â</td><td class="price">0.6884</td><td class="neutral">0.00%</td><td><span class="signal signal-neutral">NEUTRAL</span></td></tr>
+        <tr><td class="name">Bitcoin AUD â</td><td class="price">$96,421</td><td class="up">+0.10%</td><td><span class="signal signal-neutral">NEUTRAL</span></td></tr>
+        <tr><td class="name">WDS â</td><td class="price">$34.47</td><td class="up">+0.26%</td><td><span class="signal signal-neutral">NEUTRAL</span></td></tr>
+        <tr><td class="name">STO â</td><td class="price">$7.95</td><td class="up">+1.27%</td><td><span class="signal signal-bullish">BULLISH</span></td></tr>
+        <tr><td class="name">NDQ ETF â</td><td class="price">$50.64</td><td class="down">-0.90%</td><td><span class="signal signal-pullback">PULLBACK</span></td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:10px;color:var(--muted);margin-top:8px">â = browser verified Â· ~ = web search only Â· Prices as at close Fri 27 Mar</p>
+  </div>
+</div>
+
+<!-- STRATEGY -->
+<div class="strategy" id="strategy">
+  <h2>ð¡ Strategy Notes</h2>
+  <p>Currently, this is what I'd be doing with your watchlist: <strong>patience is the play.</strong> US equities just had a rough session and the VIX at 31 signals more volatility ahead. The Iran situation could easily escalate further â or a diplomatic breakthrough could send oil crashing 10% overnight. Either way, you don't want to be catching a falling knife on NDQ right now.</p>
+  <p><strong>Energy is the standout sector.</strong> Brent at $112 is the highest since 2022, and WDS/STO are both benefiting. Santos in particular is looking strong at $7.95 with a 3.83% dividend yield. If oil stays above $100 â which seems likely given the Hormuz tensions â these names have more room to run. But remember, they're volatile: a ceasefire headline drops them 5% in a session.</p>
+  <p><strong>Gold is your hedge.</strong> At $4,495 USD ($6,530 AUD), it's running hot but the macro backdrop supports it â war premium, rate uncertainty, and dollar weakness. If you're watching for an entry, any pullback toward $4,300 USD would be interesting. The AUD/USD sitting flat at 0.6884 means you're getting full benefit of USD gold moves.</p>
+  <p><strong>On NDQ:</strong> The ETF at $50.64 is down from $58 highs. Tempting, but with the NASDAQ index down 2.15% on Friday and more Iran-driven volatility likely, I'd wait for a clearer signal. If it dips below $49, that starts looking like a decent entry for a long-term hold.</p>
+</div>
+
+<!-- WORLD NEWS -->
+<div class="section" id="world">
+  <div class="section-title">ð World News</div>
+
+  <div class="card">
+    <h3>Iran Crisis Escalates â Trump Extends Hormuz Deadline</h3>
+    <p>The Middle East crisis took several dramatic turns this weekend. US President Trump extended his deadline for Iran to reopen the Strait of Hormuz by ten days to April 6, warning of "further assassinations of senior officials" if Iran doesn't comply. A senior Iranian official responded by accusing the US of planning a ground invasion, saying any such move would be "met with force." Meanwhile, Lebanon expelled Iran's ambassador over Tehran's financial and military support for Hezbollah, and Pakistan, Saudi Arabia, Turkey and Egypt are scrambling to organise diplomatic talks in Islamabad. The Strait of Hormuz handles roughly 20% of global oil supply, which is why Brent crude has surged past $112.</p>
+    <div class="why">Why it matters: This is THE story driving your watchlist. Oil above $110 is rocket fuel for WDS and STO, but it's also an inflation accelerator that keeps the RBA hawkish and hammers growth stocks like those in NDQ. Watch the April 6 deadline closely.</div>
+  </div>
+
+  <div class="card">
+    <h3>Pope Leo XIV Condemns War on Palm Sunday</h3>
+    <p>In his first Palm Sunday as Pope, Leo XIV rejected claims that God justifies war and offered special prayers for Christians caught up in the Middle East conflict. Tens of thousands gathered in St. Peter's Square for the ceremony, which carried extra weight given the escalating Iran-US tensions. The Pope's pointed comments were widely interpreted as a rebuke of both sides, and his focus on Middle Eastern Christians highlights the humanitarian dimension of a conflict that markets tend to view purely through an oil-price lens. It's a reminder that beyond the numbers, real people are being affected by the geopolitical chess game.</p>
+    <div class="why">Why it matters: Diplomatic and moral pressure from the Vatican can influence European policy responses. Any ceasefire push from EU nations could move oil prices significantly.</div>
+  </div>
+
+  <div class="card">
+    <h3>Global AI Arms Race Heats Up in March</h3>
+    <p>March 2026 has been one of the most intense months in AI history. OpenAI launched GPT-5.4 on March 5 in three variants designed for professional multi-step tasks, with context windows up to 1.05 million tokens. Anthropic rolled out memory features across all Claude users and released Sonnet 4.6 and Opus 4.6 with 1M-token context windows. NVIDIA unveiled its Agent Toolkit at GTC for building autonomous enterprise AI agents, plus Nemotron 3 Super â a 120B-parameter model for multi-agent applications. Meanwhile, Shopify is going all-in on "agent commerce" where AI systems shop on behalf of users, and Alibaba launched Wukong for enterprise agent management. Over seven days in early March, at least 12 major models dropped globally.</p>
+    <div class="why">Why it matters: This is your bread and butter at Purpletag. Agent-driven commerce (Shopify) and enterprise agent platforms (Alibaba's Wukong, NVIDIA's toolkit) are exactly the kind of tools you could be building workflows with for SMB clients. The "agents doing work" narrative is now mainstream â your timing is perfect.</div>
+  </div>
+</div>
+
+<!-- AUSTRALIA NEWS -->
+<div class="section" id="au">
+  <div class="section-title">ð¦ðº Australia News</div>
+
+  <div class="card">
+    <h3>RBA Hikes to 4.10% â Mortgage Stress Surges</h3>
+    <p>The RBA raised the cash rate to 4.10% on March 17 in a tight 5-4 vote, marking back-to-back hikes that have caught many by surprise. The decision reflects renewed inflation pressures driven by the Middle East conflict pushing up energy costs, combined with a surprisingly resilient domestic economy. The pain is real though â Roy Morgan data shows 1.32 million mortgage holders (26.6% of all mortgages) are now at risk of stress, the highest level since the 2023 peak. Housing price growth has moderated at the start of 2026 after a strong run, and the RBA's hawkish stance suggests we could see further tightening if the oil shock feeds through to headline inflation in the coming months.</p>
+    <div class="why">Why it matters: Higher rates strengthen the case for cash and gold over equities. The RBA signalled more hikes are possible, which would further pressure the housing market and consumer spending. For Purpletag clients, SMBs are going to be looking harder at cost-cutting AI solutions when their customers tighten spending.</div>
+  </div>
+
+  <div class="card">
+    <h3>Tariff Disruption Reshaping Trade Flows</h3>
+    <p>International trade patterns are adjusting rapidly to higher US tariffs, according to the latest RBA analysis. East Asian economies have seen exports surge in response to strong US demand for AI and tech-related goods, effectively rerouting supply chains. For Australia, this is a double-edged sword â our resources sector benefits from Asian manufacturing demand, but higher tariffs globally feed into inflation that the RBA then has to fight with rate hikes. The stronger-than-expected economic growth, combined with these inflation pressures, is what's keeping the RBA in tightening mode when most Australians expected cuts by now.</p>
+    <div class="why">Why it matters: The tariff-driven reshoring and trade rerouting is creating demand for Australian commodities (good for iron ore, good for the ASX), but also stoking the inflation that's pushing your mortgage costs higher.</div>
+  </div>
+</div>
+
+<!-- AI PITCH -->
+<div class="section" id="pitch">
+  <div class="section-title">ð° AI Business Pitch of the Day</div>
+  <div class="pitch-card">
+    <h3>ð¯ SMB AI Shopping Agent Platform</h3>
+    <p style="font-size:13px;color:var(--text);margin-bottom:12px">Shopify just went public with their agent commerce vision â AI systems that shop on behalf of consumers. But no one is building this for <em>small retailers</em>. Here's the gap.</p>
+    <div class="label">Sector</div><div class="value">E-Commerce AI / Retail Automation</div>
+    <div class="label">Why Now</div><div class="value">Shopify's agent commerce announcement validates the market. SMB retailers need it but can't build it. The AI agent tooling (NVIDIA, Claude, GPT-5.4) is finally good enough.</div>
+    <div class="label">What You'd Build</div><div class="value">A plug-and-play AI shopping assistant for Shopify/WooCommerce stores that handles product discovery, comparison, size recommendations, and checkout â deployed in under 10 minutes via a simple app install.</div>
+    <div class="label">Revenue Model</div><div class="value">$49-149/mo SaaS per store + 0.5% transaction fee on AI-assisted sales. Upsell premium features (voice agent, multi-language).</div>
+    <div class="label">Risk Level</div><div class="value" style="color:var(--gold)">Medium â Shopify could build this in-house, but their track record suggests they'll rely on app ecosystem partners.</div>
+    <div class="label">Capital Needed</div><div class="value">$5-15K for MVP (API costs + Shopify app listing + landing page)</div>
+    <div class="label">Time to Revenue</div><div class="value">6-8 weeks with aggressive execution</div>
+  </div>
+</div>
+
+<!-- SPORTS -->
+<div class="section" id="sports">
+  <div class="section-title">ð Sports</div>
+
+  <!-- NRL -->
+  <div class="card">
+    <h3>ð NRL â Round 4</h3>
+    <div class="match-row"><div class="match-teams">Sea Eagles vs Roosters</div><div class="match-score">16 - 33</div></div>
+    <div class="match-row"><div class="match-teams">Warriors vs Wests Tigers</div><div class="match-score">14 - 32</div></div>
+    <div class="match-row"><div class="match-teams">Broncos vs Dolphins</div><div class="match-score">26 - 12</div></div>
+    <div class="match-row"><div class="match-teams">Bulldogs vs Knights</div><div class="match-score">16 - 24</div></div>
+    <div class="match-row"><div class="match-teams">Panthers vs Eels</div><div class="match-score">48 - 20</div></div>
+    <div class="match-row"><div class="match-teams">Cowboys vs Storm</div><div class="match-score">28 - 24</div></div>
+    <div class="match-row"><div class="match-teams">Raiders vs Sharks</div><div class="match-score fixture">4:05pm AEDT</div></div>
+    <div class="match-row"><div class="match-teams">Titans vs Dragons</div><div class="match-score fixture">6:15pm AEDT</div></div>
+    <div style="font-size:11px;color:var(--muted);padding-top:6px">BYE: Rabbitohs</div>
+
+    <details style="margin-top:10px"><summary style="font-size:11px;color:var(--accent2);cursor:pointer">ð Full NRL Ladder</summary>
+    <table class="ladder">
+      <thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>L</th><th>Pts</th><th>Diff</th></tr></thead>
+      <tbody>
+        <tr><td class="pos">1</td><td class="team-name">Panthers</td><td>4</td><td>4</td><td>0</td><td>8</td><td>+110</td></tr>
+        <tr><td class="pos">2</td><td class="team-name">Warriors</td><td>4</td><td>3</td><td>1</td><td>6</td><td>+66</td></tr>
+        <tr><td class="pos">3</td><td class="team-name">Wests Tigers</td><td>3</td><td>3</td><td>0</td><td>6</td><td>+42</td></tr>
+        <tr><td class="pos">4</td><td class="team-name">Knights</td><td>4</td><td>3</td><td>1</td><td>6</td><td>+12</td></tr>
+        <tr><td class="pos">5</td><td class="team-name">Rabbitohs</td><td>3</td><td>3</td><td>0</td><td>6</td><td>+6</td></tr>
+        <tr><td class="pos">6</td><td class="team-name">Bulldogs</td><td>3</td><td>2</td><td>1</td><td>6</td><td>-3</td></tr>
+        <tr><td class="pos">7</td><td class="team-name">Storm</td><td>4</td><td>2</td><td>2</td><td>4</td><td>+66</td></tr>
+        <tr><td class="pos">8</td><td class="team-name">Dolphins</td><td>4</td><td>2</td><td>2</td><td>4</td><td>+8</td></tr>
+        <tr class="top-line"><td class="pos">9</td><td class="team-name">Broncos</td><td>4</td><td>2</td><td>2</td><td>4</td><td>-16</td></tr>
+        <tr><td class="pos">10</td><td class="team-name">Cowboys</td><td>4</td><td>2</td><td>2</td><td>4</td><td>-20</td></tr>
+        <tr><td class="pos">11</td><td class="team-name">Roosters</td><td>4</td><td>2</td><td>2</td><td>4</td><td>-35</td></tr>
+        <tr><td class="pos">12</td><td class="team-name">Eels</td><td>4</td><td>2</td><td>2</td><td>4</td><td>-58</td></tr>
+        <tr><td class="pos">13</td><td class="team-name">Sharks</td><td>3</td><td>1</td><td>2</td><td>2</td><td>-8</td></tr>
+        <tr><td class="pos">14</td><td class="team-name">Raiders</td><td>3</td><td>1</td><td>2</td><td>2</td><td>-37</td></tr>
+        <tr><td class="pos">15</td><td class="team-name">Sea Eagles</td><td>3</td><td>0</td><td>3</td><td>0</td><td>-38</td></tr>
+        <tr><td class="pos">16</td><td class="team-name">Dragons</td><td>3</td><td>0</td><td>3</td><td>0</td><td>-37</td></tr>
+        <tr><td class="pos">17</td><td class="team-name">Titans</td><td>3</td><td>0</td><td>3</td><td>0</td><td>-58</td></tr>
+      </tbody>
+    </table>
+    </details>
+
+    <p style="font-size:12px;margin-top:10px;color:var(--text)"><strong>Talking point:</strong> Panthers are looking scary â 48-20 over the Eels is a statement. The Wests Tigers are the surprise packet at 3-0 after smashing the Warriors 32-14 in Auckland. Sea Eagles, Dragons and Titans all winless after 3 rounds â it's early days but that's concerning.</p>
+  </div>
+
+  <!-- AFL -->
+  <div class="card">
+    <h3>ð AFL â Round 3</h3>
+    <div class="match-row"><div class="match-teams">Geelong vs Adelaide</div><div class="match-score">68 - 60</div></div>
+    <div class="match-row"><div class="match-teams">Collingwood vs GWS</div><div class="match-score">87 - 54</div></div>
+    <div class="match-row"><div class="match-teams">St Kilda vs Brisbane Lions</div><div class="match-score">80 - 113</div></div>
+    <div class="match-row"><div class="match-teams">Fremantle vs Richmond</div><div class="match-score">103 - 43</div></div>
+    <div class="match-row"><div class="match-teams">Essendon vs North Melbourne</div><div class="match-score">69 - 81</div></div>
+    <div class="match-row"><div class="match-teams">Port Adelaide vs West Coast</div><div class="match-score fixture">In progress</div></div>
+    <div class="match-row"><div class="match-teams">Carlton vs Melbourne</div><div class="match-score fixture">3:15pm AEDT</div></div>
+    <div style="font-size:11px;color:var(--muted);padding-top:6px">BYES: Gold Coast Suns, Western Bulldogs, Hawthorn, Sydney Swans</div>
+
+    <details style="margin-top:10px"><summary style="font-size:11px;color:var(--accent2);cursor:pointer">ð Full AFL Ladder (Live)</summary>
+    <table class="ladder">
+      <thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>L</th><th>Pts</th><th>%</th></tr></thead>
+      <tbody>
+        <tr><td class="pos">1</td><td class="team-name">Gold Coast</td><td>3</td><td>3</td><td>0</td><td>12</td><td>191.0</td></tr>
+        <tr><td class="pos">2</td><td class="team-name">W. Bulldogs</td><td>3</td><td>3</td><td>0</td><td>12</td><td>137.2</td></tr>
+        <tr><td class="pos">3</td><td class="team-name">Fremantle</td><td>3</td><td>2</td><td>1</td><td>8</td><td>143.9</td></tr>
+        <tr><td class="pos">4</td><td class="team-name">Sydney</td><td>3</td><td>2</td><td>1</td><td>8</td><td>139.5</td></tr>
+        <tr><td class="pos">5</td><td class="team-name">Port Adelaide</td><td>3</td><td>2</td><td>1</td><td>8</td><td>122.3</td></tr>
+        <tr><td class="pos">6</td><td class="team-name">Hawthorn</td><td>3</td><td>2</td><td>1</td><td>8</td><td>118.1</td></tr>
+        <tr class="top-line"><td class="pos">7</td><td class="team-name">North Melb</td><td>3</td><td>2</td><td>1</td><td>8</td><td>116.6</td></tr>
+        <tr><td class="pos">8</td><td class="team-name">Collingwood</td><td>3</td><td>2</td><td>1</td><td>8</td><td>114.6</td></tr>
+        <tr><td class="pos">9</td><td class="team-name">Geelong</td><td>3</td><td>2</td><td>1</td><td>8</td><td>86.7</td></tr>
+        <tr><td class="pos">10</td><td class="team-name">Adelaide</td><td>3</td><td>1</td><td>2</td><td>4</td><td>100.0</td></tr>
+        <tr><td class="pos">11</td><td class="team-name">Brisbane</td><td>3</td><td>1</td><td>2</td><td>4</td><td>94.6</td></tr>
+        <tr><td class="pos">12</td><td class="team-name">St Kilda</td><td>4</td><td>1</td><td>3</td><td>4</td><td>86.0</td></tr>
+        <tr><td class="pos">13</td><td class="team-name">Melbourne</td><td>2</td><td>1</td><td>1</td><td>4</td><td>84.4</td></tr>
+        <tr><td class="pos">14</td><td class="team-name">GWS</td><td>4</td><td>1</td><td>3</td><td>4</td><td>76.9</td></tr>
+        <tr><td class="pos">15</td><td class="team-name">West Coast</td><td>3</td><td>1</td><td>2</td><td>4</td><td>73.3</td></tr>
+        <tr><td class="pos">16</td><td class="team-name">Carlton</td><td>2</td><td>1</td><td>1</td><td>4</td><td>70.9</td></tr>
+        <tr><td class="pos">17</td><td class="team-name">Essendon</td><td>3</td><td>0</td><td>3</td><td>0</td><td>61.8</td></tr>
+        <tr><td class="pos">18</td><td class="team-name">Richmond</td><td>3</td><td>0</td><td>3</td><td>0</td><td>56.9</td></tr>
+      </tbody>
+    </table>
+    </details>
+
+    <p style="font-size:12px;margin-top:10px;color:var(--text)"><strong>Talking point:</strong> Gold Coast Suns are on top with 3-0 and a ridiculous 191% â that's a genuine flag contender start. Fremantle demolished Richmond by 60 points, and North Melbourne's rise continues with a win over Essendon. The Bombers and Tigers are both 0-3 and looking dire. Swans on the bye this week â watching from the top 4.</p>
+  </div>
+
+  <!-- Premier League -->
+  <div class="card">
+    <h3>â½ Premier League â Between Matchweeks</h3>
+    <p style="font-size:12px;color:var(--muted);margin-bottom:8px">MW31 completed March 20-22. Next fixtures TBA.</p>
+
+    <details><summary style="font-size:11px;color:var(--accent2);cursor:pointer">ð Full PL Table</summary>
+    <table class="ladder">
+      <thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead>
+      <tbody>
+        <tr><td class="pos">1</td><td class="team-name">Arsenal</td><td>31</td><td>21</td><td>7</td><td>3</td><td>+39</td><td>70</td></tr>
+        <tr><td class="pos">2</td><td class="team-name">Man City</td><td>30</td><td>18</td><td>7</td><td>5</td><td>+32</td><td>61</td></tr>
+        <tr><td class="pos">3</td><td class="team-name">Man United</td><td>31</td><td>15</td><td>10</td><td>6</td><td>+13</td><td>55</td></tr>
+        <tr><td class="pos">4</td><td class="team-name">Aston Villa</td><td>31</td><td>16</td><td>6</td><td>9</td><td>+5</td><td>54</td></tr>
+        <tr class="top-line"><td class="pos">5</td><td class="team-name">Liverpool</td><td>31</td><td>14</td><td>7</td><td>10</td><td>+8</td><td>49</td></tr>
+        <tr><td class="pos">6</td><td class="team-name">Chelsea</td><td>31</td><td>13</td><td>9</td><td>9</td><td>+15</td><td>48</td></tr>
+        <tr><td class="pos">7</td><td class="team-name">Brentford</td><td>31</td><td>13</td><td>7</td><td>11</td><td>+4</td><td>46</td></tr>
+        <tr><td class="pos">8</td><td class="team-name">Everton</td><td>31</td><td>13</td><td>7</td><td>11</td><td>+2</td><td>46</td></tr>
+        <tr><td class="pos">9</td><td class="team-name">Fulham</td><td>31</td><td>13</td><td>5</td><td>13</td><td>-1</td><td>44</td></tr>
+        <tr><td class="pos">10</td><td class="team-name">Brighton</td><td>31</td><td>11</td><td>10</td><td>10</td><td>+4</td><td>43</td></tr>
+        <tr><td class="pos">11</td><td class="team-name">Sunderland</td><td>31</td><td>11</td><td>10</td><td>10</td><td>-4</td><td>43</td></tr>
+        <tr><td class="pos">12</td><td class="team-name">Newcastle</td><td>31</td><td>12</td><td>6</td><td>13</td><td>-1</td><td>42</td></tr>
+        <tr><td class="pos">13</td><td class="team-name">Bournemouth</td><td>31</td><td>9</td><td>15</td><td>7</td><td>-2</td><td>42</td></tr>
+        <tr><td class="pos">14</td><td class="team-name">Crystal Palace</td><td>30</td><td>10</td><td>9</td><td>11</td><td>-2</td><td>39</td></tr>
+        <tr><td class="pos">15</td><td class="team-name">Leeds</td><td>31</td><td>7</td><td>12</td><td>12</td><td>-11</td><td>33</td></tr>
+        <tr><td class="pos">16</td><td class="team-name">Nottm Forest</td><td>31</td><td>8</td><td>8</td><td>15</td><td>-12</td><td>32</td></tr>
+        <tr><td class="pos">17</td><td class="team-name">Tottenham</td><td>31</td><td>7</td><td>9</td><td>15</td><td>-10</td><td>30</td></tr>
+        <tr class="top-line"><td class="pos">18</td><td class="team-name">West Ham</td><td>30</td><td>7</td><td>8</td><td>16</td><td>-21</td><td>29</td></tr>
+        <tr><td class="pos">19</td><td class="team-name">Burnley</td><td>31</td><td>4</td><td>8</td><td>19</td><td>-28</td><td>20</td></tr>
+        <tr><td class="pos">20</td><td class="team-name">Wolves</td><td>31</td><td>3</td><td>8</td><td>20</td><td>-30</td><td>17</td></tr>
+      </tbody>
+    </table>
+    </details>
+
+    <p style="font-size:12px;margin-top:10px;color:var(--text)"><strong>Talking point:</strong> Arsenal running away with it â 9 points clear of City with 7 games left. The relegation battle is wild: West Ham on 29 points are only 2 above Burnley. Tottenham on 30 points and 17th â Spurs are genuinely flirting with relegation. Sunderland in 11th in their first season back is the feel-good story of the year.</p>
+  </div>
+</div>
+
+<!-- EVENTS -->
+<div class="section" id="events">
+  <div class="section-title">ð Sydney This Week</div>
+
+  <div class="card">
+    <div class="event">
+      <h4>ð°ð· Korean Festival â Tumbalong Park, Darling Harbour</h4>
+      <div class="detail">Sunday 29 Mar, 10am-7pm Â· FREE entry</div>
+      <div class="detail">K-pop performances, Korean BBQ, traditional arts, dance workshops</div>
+      <div class="pub">ðº Nearby: The Watershed Hotel or Darling Quarter bars â 2 min walk</div>
+    </div>
+
+    <div class="event">
+      <h4>ðµ Cult Classics: Felix Da Housecat & Digitalism</h4>
+      <div class="detail">Sunday 29 Mar, 3:00pm Â· Liberty Hall, Moore Park</div>
+      <div class="detail">House music legends in an arvo session â perfect Sunday vibes</div>
+      <div class="pub">ðº Nearby: The Light Brigade Hotel, Woollahra â 10 min walk</div>
+    </div>
+
+    <div class="event">
+      <h4>ð Hub Fest â Bondi's Hall Street</h4>
+      <div class="detail">Sat-Sun 28-29 Mar Â· 30+ food & drink specials $10-$20</div>
+      <div class="detail">Laneway DJ stage, local artists, large-scale art installation</div>
+      <div class="pub">ðº Nearby: The Bondi Hotel or Beach Road Hotel â stumbling distance</div>
+    </div>
+
+    <div class="event">
+      <h4>ð¤ Counting Crows â Enmore Theatre</h4>
+      <div class="detail">Sun 29 Mar & Mon 30 Mar Â· Enmore Theatre, Newtown</div>
+      <div class="detail">Mr. Jones and a long list of '90s anthems. Good Sunday night out.</div>
+      <div class="pub">ðº Nearby: The Courthouse Hotel, Newtown â literally next door</div>
+    </div>
+
+    <div class="event">
+      <h4>ð NRL Live â Raiders vs Sharks</h4>
+      <div class="detail">Sunday 29 Mar, 4:05pm AEDT Â· GIO Stadium, Canberra</div>
+      <div class="detail">Or catch Titans vs Dragons at 6:15pm on Kayo with mates at a pub</div>
+      <div class="pub">ðº Watch at: The Woolpack Hotel, Redfern or any Sports Bar in Surry Hills</div>
+    </div>
+  </div>
+</div>
+
+<!-- THINGS WORTH KNOWING -->
+<div class="section" id="things">
+  <div class="section-title">ð§  Things Worth Knowing</div>
+  <div class="card">
+    <p><strong>VIX at 31 means options are expensive.</strong> If you were thinking about hedging via options, the premium you'd pay right now is significantly elevated. The fear index above 30 historically precedes either a sharp selloff or a sharp recovery â it rarely stays elevated for long. Worth watching over the coming week.</p>
+    <p><strong>Daylight saving ends next weekend</strong> (April 5). Clocks go back 1 hour â AEDT becomes AEST. Your NRL and AFL kick-off times will shift. Also means US market close moves to 6am AEST instead of 7am AEDT.</p>
+    <p><strong>Gold in AUD terms is at all-time highs.</strong> At ~$6,530 AUD/oz, the combination of record USD gold prices and a weak Aussie dollar means gold has never been more expensive in Australian dollar terms. Physical gold dealers in Sydney are reporting record demand.</p>
+    <p><strong>Morgan Stanley flagged an "AI breakthrough" coming in 2026</strong> that "most of the world isn't ready for." Their thesis: autonomous AI agents will start replacing entire business workflows this year, not just individual tasks. This is literally Purpletag's pitch â you might want to reference this in client conversations.</p>
+  </div>
+</div>
+
+<!-- SOURCES -->
+<div class="footer">
+  <p>Sources: Google Finance, Trading Economics, NRL.com, AFL.com.au, ESPN,<br>
+  Reuters, Wikipedia Current Events, RBA.gov.au, Canstar, ABC News,<br>
+  TimeOut Sydney, AllEvents.in</p>
+  <p style="margin-top:8px">Built with â by Claude Â· <a href="https://purpletagconsultancy.com">Purpletag Consultancy</a></p>
+</div>
+
+</div><!-- /container -->
+
+</body>
+</html>
